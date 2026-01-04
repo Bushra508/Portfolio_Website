@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bushra Sherwani | AI Researcher & Engineer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #f8faf9;
+      --card: rgba(255, 255, 255, 0.7);
+      --border: rgba(0, 0, 0, 0.05);
+      --text: #1a201e;
+      --muted: #5a6b63;
+      --accent: #4a8c71;
+      --accent-light: #d1e5dd;
+      --nav-link: #6366f1; /* Matching the blue/purple link color from your image */
+      --shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+      --glass: blur(12px);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b110e;
+      --card: rgba(18, 26, 23, 0.7);
+      --border: rgba(255, 255, 255, 0.05);
+      --text: #e2ede8;
+      --muted: #94a39b;
+      --accent: #7dc4aa;
+      --accent-light: #1e332a;
+      --nav-link: #a5a6f6;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background 0.5s ease, color 0.5s ease;
+      line-height: 1.6;
+    }
+
+    /* Background Decoration */
+    .blob {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--accent-light) 0%, transparent 70%);
+      z-index: -1;
+      filter: blur(80px);
+      opacity: 0.5;
+    }
+
+    /* Premium Navigation - Matches image_1f36fd.png */
+    nav {
+      position: fixed;
+      top: 0; width: 100%;
+      z-index: 1000;
+      padding: 15px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: -1px; color: var(--text); }
+
+    .nav-links { 
+        display: flex; 
+        gap: 30px; 
+        position: absolute; 
+        left: 50%; 
+        transform: translateX(-50%); 
+    }
+    
+    .nav-links a { 
+        font-size: 0.95rem; 
+        font-weight: 500; 
+        color: var(--nav-link); 
+        text-decoration: none; 
+        transition: 0.3s; 
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-right { display: flex; align-items: center; gap: 15px; }
+
+    section { padding: 100px 8%; max-width: 1400px; margin: 0 auto; }
+
+    .hero { min-height: 85vh; display: flex; flex-direction: column; justify-content: center; }
+    
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 8vw, 5.5rem);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p { font-size: 1.25rem; max-width: 650px; color: var(--muted); margin-bottom: 35px; }
+
+    .tagline { 
+        text-transform: uppercase; 
+        letter-spacing: 3px; 
+        font-size: 0.8rem; 
+        color: var(--accent); 
+        font-weight: 700;
+        margin-bottom: 10px;
+        display: block;
+    }
+
+    h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 45px; }
+
+    /* Grid Layouts */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: var(--glass);
+      padding: 40px;
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover { transform: translateY(-10px); border-color: var(--accent); }
+
+    /* Experience Timeline Style */
+    .exp-item { border-left: 2px solid var(--accent-light); padding-left: 30px; margin-bottom: 40px; position: relative; }
+    .exp-item::before {
+        content: '';
+        position: absolute;
+        left: -7px; top: 0;
+        width: 12px; height: 12px;
+        background: var(--accent);
+        border-radius: 50%;
+    }
+    .date { font-size: 0.85rem; font-weight: 600; color: var(--accent); margin-bottom: 5px; }
+
+    /* Pills */
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin: 5px 5px 0 0;
+    }
+
+    /* Buttons */
+    .btn {
+      padding: 12px 28px;
+      border-radius: 100px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: #5fa88a; color: white; }
+    .btn-primary:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(95, 168, 138, 0.3); }
+
+    .btn-solid-white {
+        background-color: #ffffff !important;
+        color: #1a201e !important;
+        border: 1px solid #e0e0e0;
+        opacity: 1 !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .btn-solid-white:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent);
+    }
+
+    .icon-btn {
+      background: white;
+      border: 1px solid var(--border);
+      width: 45px; height: 45px;
+      display: grid; place-items: center;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* Skills Grid Layout - Matches image_1dd8ef.png */
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 25px;
+    }
+
+    .skill-card {
+        background: #ffffff !important;
+        border: 1px solid var(--border);
+        border-radius: 25px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+    }
+
+    .skill-card h3 {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--accent);
+        margin-bottom: 20px;
+        font-weight: 700;
+    }
+
+    .skill-tags-group { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .skill-tag-alt {
+        padding: 10px 18px;
+        background: #eef7f2;
+        color: #2d4a3e;
+        border-radius: 100px;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    /* Contact Section - Matches image_1f2ae7.jpg */
+    .contact-container { text-align: center; max-width: 900px; margin: 0 auto; }
+    
+    .contact-pill {
+        display: inline-block;
+        padding: 6px 16px;
+        background: #eef7f2;
+        color: #5fa88a;
+        border-radius: 100px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .contact-card {
+        background: #ffffff !important;
+        border: 1px solid var(--border);
+        border-radius: 40px;
+        padding: 60px 40px;
+        box-shadow: var(--shadow);
+        margin-top: 40px;
+    }
+
+    .contact-icon-box {
+        width: 80px; height: 80px;
+        background: #eef7f2;
+        color: #5fa88a;
+        display: grid; place-items: center;
+        border-radius: 22px;
+        margin: 0 auto 30px;
+        font-size: 2.2rem;
+    }
+
+    .contact-btn-group { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 35px; }
+
+    footer { padding: 40px 8%; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      h1 { font-size: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blob" style="top: -100px; right: -100px;"></div>
+<div class="blob" style="bottom: -100px; left: -100px; background: radial-gradient(circle, #7fbfa3 0%, transparent 70%);"></div>
+
+<nav>
+  <div class="logo">BS.</div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#research">Research & Publication</a>
+    <a href="#skills">Skills</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#contact">Let's Connect</a>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn" id="themeToggle" style="border-radius: 15px;">🌙</button>
+    <a href="#contact" class="btn btn-primary" style="padding: 10px 25px; font-size: 0.9rem;">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="tagline">Computer Science Undergraduate </span>
+  <h1>Bushra <span style="color: var(--accent); font-style: italic;">Sherwani</span>. </h1>
+  <p>
+    Specializing in data analysis, machine learning, and deep learning with a focus on human-centered AI. 
+    Jamia Hamdard University 2022-2026.
+  </p>
+  <div style="display:flex; gap: 15px;">
+    <a href="https://in.linkedin.com/in/bushra-sherwani" target="_blank" class="btn btn-primary">LinkedIn</a>
+    <a href="https://github.com/Bushra508" target="_blank" class="btn btn-solid-white">GitHub</a>
+  </div>
+</section>
+
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="grid">
+    <div class="exp-item">
+      <div class="date">June 2025 - July 2025</div>
+      <h3>R&D Intern · IEEE EMBS Pune</h3>
+      <p>Engineered "Harmony", a mental health analysis system using LSTM and SVM. Built interactive visualizations using Streamlit.</p>
+    </div>
+    <div class="exp-item">
+        <div class="date">July 2024 - Nov 2024</div>
+        <h3>Technology Intern · WarpVelocity</h3>
+        <p>Automated flight data extraction using Automation Anywhere, reducing manual research time significantly.</p>
+    </div>
+    <div class="exp-item">
+        <div class="date">May 2024 - Aug 2024</div>
+        <h3>Social Media Intern · Lorrigo</h3>
+        <p>Managed multi-platform presence and tracked analytics to improve brand visibility.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Featured Projects</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Harmony</h3>
+      <p>Mental health analysis system using NLP (DistilBERT, LSTM, SVM) for Schizophrenia and Depression detection.</p>
+      <div style="margin: 15px 0;">
+        <span class="pill">NLP</span><span class="pill">LSTM</span><span class="pill">SVM</span><span class="pill">Streamlit</span>
+      </div>
+      <a href="https://github.com/Bushra508/Harmony" target="_blank" class="btn" style="padding: 0; color: var(--accent);">View Project →</a>
+    </div>
+
+    <div class="card">
+      <h3>DeepLearn</h3>
+      <p>Hand gesture recognition for early learning, achieving 86% accuracy on a self-curated 2k image dataset.</p>
+      <div style="margin: 15px 0;">
+        <span class="pill">Computer Vision</span><span class="pill">OpenCV</span><span class="pill">Keras</span><span class="pill">Python</span>
+      </div>
+      <a href="https://github.com/Bushra508/DeepLearn_Hand_Gesture_Recognition_for_Early_Learning" target="_blank" class="btn" style="padding: 0; color: var(--accent);">View Project →</a>
+    </div>
+
+    <div class="card">
+      <h3>Aftershock: Zone Escape</h3>
+      <p>3D educational simulation in Unity (C#) teaching students earthquake response through gamified learning.</p>
+      <div style="margin: 15px 0;">
+        <span class="pill">Unity</span><span class="pill">C#</span><span class="pill">AI NPCs</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Crumbs</h3>
+      <p>Full Stack bakery management system featuring role-based logins for users and management.</p>
+      <div style="margin: 15px 0;">
+        <span class="pill">Python</span><span class="pill">MySQL</span><span class="pill">Streamlit</span>
+      </div>
+      <a href="https://github.com/Bushra508/Crumbs" target="_blank" class="btn" style="padding: 0; color: var(--accent);">View Project →</a>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <h2>Research & Publications</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="pill" style="margin-bottom: 10px;">Springer Journal</div>
+      <h3>HCI-Driven Learning: Hand Gesture Recognition for Learning Enhancement</h3>
+      <p>Authors: Dr Richa Gupta, Bushra Sherwani, Ibrahim Ahmed, Siddhi Mohanty, and Yusma Hilal.<br>
+      Presented in the 5th International Conference on ICT for Digital, Smart, and Sustainable Development.<br>
+      Developed an interactive HCI-based tool using gesture recognition to enhance early math learning through
+      real-time feedback and gamification.</p>
+    </div>
+    <div class="card">
+      <div class="pill" style="margin-bottom: 10px;">Manuscript in Review</div>
+      <h3>Mental Health Text Classification: A Model-Wise Comparison for Machine Learning and Deep Learning Models</h3>
+      <p>Authors: Ahad Nadeem, Bushra Sherwani.<br> Presented under the IEEE EMBS Pune Chapter Student Internship Program 2025 <br>
+      Did a model wise comparison of simple ML models: Logistic Regression and SVM, Deep Learning model:
+      LSTM, and Transformer Based Model: DistilBERT for mental health text classification on various parameters
+      to find the most suitable one for implementations</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Technical Expertise</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>Machine Learning & AI</h3>
+      <div class="skill-tags-group">
+        <span class="skill-tag-alt">TensorFlow</span><span class="skill-tag-alt">PyTorch</span><span class="skill-tag-alt">Scikit-learn</span>
+        <span class="skill-tag-alt">Keras</span><span class="skill-tag-alt">Transformers</span><span class="skill-tag-alt">OpenCV</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Programming Languages</h3>
+      <div class="skill-tags-group">
+        <span class="skill-tag-alt">Python</span><span class="skill-tag-alt">C++</span><span class="skill-tag-alt">C</span>
+        <span class="skill-tag-alt">SQL</span><span class="skill-tag-alt">C#</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>Data & Visualization</h3>
+      <div class="skill-tags-group">
+        <span class="skill-tag-alt">Pandas</span><span class="skill-tag-alt">NumPy</span><span class="skill-tag-alt">Matplotlib</span>
+        <span class="skill-tag-alt">Seaborn</span><span class="skill-tag-alt">Excel</span><span class="skill-tag-alt">Power BI</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <h3>NLP & Text Analytics</h3>
+      <div class="skill-tags-group">
+        <span class="skill-tag-alt">BERT</span><span class="skill-tag-alt">NLTK</span><span class="skill-tag-alt">Sentiment Analysis</span>
+        <span class="skill-tag-alt">DistilBERT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+    <h2>Leadership</h2>
+    <div class="grid">
+        <div class="card">
+            <h4>IEEE Chairperson 2025</h4>
+            <p>Leading a student branch of 100+ members at Jamia Hamdard.</p>
+        </div>
+        <div class="card">
+            <h4>ICIDSSD Coordinator</h4>
+            <p>Managed 80+ students for the international conference.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" style="padding-bottom: 80px;">
+  <div class="contact-container">
+    <span class="contact-pill">Get in Touch</span>
+    <h2 style="font-size: 3.5rem; margin-bottom: 10px;">Let's Connect</h2>
+    <p style="color: var(--muted); font-size: 1.1rem; margin-bottom: 40px;">
+      Interested in collaboration, research opportunities, or just want to say hello?<br>
+      I'd love to hear from you.
+    </p>
+
+    <div class="contact-card">
+      <div class="contact-icon-box">✈️</div>
+      <h3 style="font-size: 2.2rem; margin-bottom: 15px;">Ready to Build Something Amazing?</h3>
+      <p style="color: var(--muted); max-width: 600px; margin: 0 auto 35px; line-height: 1.8;">
+        Whether it's a research collaboration, a project idea, or an opportunity to discuss 
+        AI and technology, I'm always open to meaningful conversations.
+      </p>
+
+      <div class="contact-btn-group">
+        <a href="mailto:bushrasherwani@ieee.org" class="btn btn-primary">📧 Email</a>
+        <a href="https://in.linkedin.com/in/bushra-sherwani" target="_blank" class="btn btn-solid-white">in LinkedIn</a>
+        <a href="https://github.com/Bushra508" target="_blank" class="btn btn-solid-white">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Bushra Sherwani · CGPA 8.45 · Jamia Hamdard 2026</p>
+  <p style="font-size: 0.75rem; margin-top: 10px; opacity: 0.6;">Open to Jobs and Internships</p>
+</footer>
+
+<script>
+  const toggle = document.getElementById("themeToggle");
+  const saved = localStorage.getItem("theme");
+
+  if (saved) {
+    document.documentElement.setAttribute("data-theme", saved);
+    toggle.textContent = saved === "dark" ? "☀️" : "🌙";
+  }
+
+  toggle.onclick = () => {
+    const current = document.documentElement.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    toggle.textContent = next === "dark" ? "☀️" : "🌙";
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = "translateY(0)";
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section, .card, .exp-item, .skill-card').forEach(el => {
+    el.style.opacity = 0;
+    el.style.transform = "translateY(30px)";
+    el.style.transition = "all 0.8s ease-out";
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
